@@ -216,7 +216,7 @@ function cmd_up_downgrade() {
                 if $cygwin; then
                     TARGET=$(cygpath -w "$TARGET")
                 fi
-                LEIN_SCRIPT_URL="https://github.com/technomancy/leiningen/raw/$TARGET_VERSION/bin/lein"
+                LEIN_SCRIPT_URL="https://codeberg.org/leiningen/leiningen/raw/$TARGET_VERSION/bin/lein"
                 $HTTP_CLIENT "$TARGET" "$LEIN_SCRIPT_URL"
                 if [ $? == 0 ]; then
                     cmp -s "$TARGET" "$SCRIPT"

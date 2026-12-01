@@ -312,7 +312,7 @@ goto EXITRC
 :YES_UPGRADE
 echo Downloading latest Leiningen batch script...
 
-set LEIN_BAT_URL=https://github.com/technomancy/leiningen/raw/%TARGET_VERSION%/bin/lein.bat
+set LEIN_BAT_URL=https://codeberg.org/leiningen/leiningen/raw/%TARGET_VERSION%/bin/lein.bat
 set TEMP_BAT=%~dp0temp-lein-%RANDOM%%RANDOM%.bat
 call :DownloadFile "%LEIN_BAT%.pending" "%LEIN_BAT_URL%"
 if ERRORLEVEL 0 goto EXEC_UPGRADE

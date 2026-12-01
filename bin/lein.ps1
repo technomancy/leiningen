@@ -113,11 +113,11 @@ function Update-Self
     $targetVersion = if($Command.Length -gt 1) {$Command[1]} else {'stable'}
     if(!$PSCmdlet.ShouldProcess($PSCommandPath,"upgrade to $targetVersion")) {throw 'Cancelled'}
     @{ # splatting Invoke-WebRequest due to long URI
-        Uri = "https://github.com/technomancy/leiningen/raw/$targetVersion/bin/lein.cmd"
+        Uri = "https://codeberg.org/leiningen/leiningen/raw/$targetVersion/bin/lein.cmd"
         OutFile = "$PSScriptRoot\lein.cmd.pending"
     } |% {Write-Progress 'Update-Self' $_.Uri -CurrentOperation "Downloading to $PSScriptRoot\lein.cmd.pending" ; Invoke-WebRequest @_}
     @{ # splatting Invoke-WebRequest due to long URI
-        Uri = "https://github.com/technomancy/leiningen/raw/$targetVersion/bin/lein.ps1"
+        Uri = "https://codeberg.org/leiningen/leiningen/raw/$targetVersion/bin/lein.ps1"
         OutFile = "$PSCommandPath.pending"
     } |% {Write-Progress 'Update-Self' $_.Uri -CurrentOperation "Downloading to $PSCommandPath.pending" -PercentComplete 50 ; Invoke-WebRequest @_}
     Write-Progress 'Update-Self' -Completed
