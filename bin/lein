@@ -6,7 +6,7 @@
 
 export LEIN_VERSION="2.13.1"
 # Must be sha256sum, will be replaced by bin/release
-export LEIN_CHECKSUM='b721a573af631784f27ccb52e719e6d1287d9d3951ad56d316d38f7ecfa81aa2'
+export LEIN_CHECKSUM='2e4c36cbaef717d0fa589a1f95e4c526a1cb6c35b48dc92e6dbb30d6f8595b5c'
 
 case $LEIN_VERSION in
     *SNAPSHOT) SNAPSHOT="YES" ;;
